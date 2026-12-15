@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #ffffff;
+  --bg-surface: #f6f5f1;
+  --bg-surface-alt: #efede7;
+  --bg-dark: #1b1b1b;
+  --text-primary: #141414;
+  --text-secondary: #585651;
+  --text-muted: #78756e;
+  --border-hairline: rgba(20, 20, 20, 0.1);
+  --accent-primary: #1a1a1a;
+  --accent-olive: #9b9683;
+  --accent-olive-hover: #85806d;
+  --accent-leaf: #4e6b52;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+}
+
+:root[data-preset="placid"] {
+  --bg-canvas: #fafbfc;
+  --bg-surface: #f0f2f4;
+  --bg-surface-alt: #e5e8ec;
+  --bg-dark: #192129;
+  --text-primary: #161d24;
+  --text-secondary: #4e5964;
+  --text-muted: #6c7782;
+  --border-hairline: rgba(22, 29, 36, 0.1);
+  --accent-primary: #1f2b37;
+  --accent-olive: #687c8a;
+  --accent-olive-hover: #536673;
+  --accent-leaf: #3f6a5f;
+}
+
+:root[data-preset="mystique"] {
+  --bg-canvas: #141214;
+  --bg-surface: #1e1b1f;
+  --bg-surface-alt: #272329;
+  --bg-dark: #0d0b0d;
+  --text-primary: #f5f2ed;
+  --text-secondary: #cbc4bc;
+  --text-muted: #9c948b;
+  --border-hairline: rgba(245, 242, 237, 0.14);
+  --accent-primary: #e8e1d6;
+  --accent-olive: #a39582;
+  --accent-olive-hover: #b8aa97;
+  --accent-leaf: #8db393;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button, a, input, select {
+    outline-color: var(--accent-olive);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-olive);
+    outline-offset: 2px;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes eurus-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-eurus-marquee {
+  display: flex;
+  width: max-content;
+  animation: eurus-marquee 30s linear infinite;
+}
+
+.animate-eurus-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

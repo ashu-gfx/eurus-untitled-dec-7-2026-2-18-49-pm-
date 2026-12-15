@@ -1,0 +1,6 @@
+{
+  "name": "Eurus Beauty & Skincare",
+  "description": "Minimalist luxury skincare and botanical beauty storefront with interactive 3D bottle inspection, GSAP motion choreography, mega menus, and multi-template showcase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
